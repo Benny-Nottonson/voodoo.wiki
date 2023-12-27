@@ -60,13 +60,6 @@ The `Activation` struct supports the following activation functions:
   deriv(x: Tensor[T]) -> Tensor[T]
   ```
 
-- **GELU (Gaussian Error Linear Unit) Activation**
-  ```python
-  name: "gelu"
-  forward(x: Tensor[T]) -> Tensor[T]
-  deriv(x: Tensor[T]) -> Tensor[T]
-  ```
-
 - **Hard Sigmoid Activation**
   ```python
   name: "hard_sigmoid"
@@ -175,16 +168,6 @@ forward(x: Tensor[T]) -> Tensor[T]:
 
 deriv(x: Tensor[T]) -> Tensor[T]:
     return exp(x)
-```
-
-## GELU (Gaussian Error Linear Unit) Activation
-
-```python
-forward(x: Tensor[T]) -> Tensor[T]:
-    return x * (x > 0).cast[T]() + x * (x <= 0).cast[T]() * (0.5 * (1 + tanh(0.797885 * (x + 0.044715 * x ** 3))))
-
-deriv(x: Tensor[T]) -> Tensor[T]:
-    return (x > 0).cast[T]() + (0.797885 * (x + 0.044715 * x ** 3) + 0.797885 * x ** 3 * tanh(0.797885 * (x + 0.044715 * x ** 3)) + 0.134145 * x ** 2 * (1 - tanh(0.797885 * (x + 0.044715 * x ** 3)) ** 2)) * (x <= 0).cast[T]()
 ```
 
 ## Hard Sigmoid Activation
