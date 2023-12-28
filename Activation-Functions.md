@@ -1,216 +1,63 @@
 # Activation Functions Documentation
 
-This documentation provides details about various activation functions available in the `voodoo` library. Activation functions play a crucial role in neural networks by introducing non-linearity to the model, enabling it to learn complex patterns. The following sections describe the activation functions, including their call signatures, full names, and mathematical definitions.
+Neural networks often use activation functions to introduce non-linearity into the model, allowing it to learn complex patterns and relationships within the data. Activation functions operate on the output of each neuron, determining whether it should be activated or not.
 
-## Activation Functions Overview
+## Overview
 
-The `voodoo` library provides the following activation functions:
+### Provided Functions
 
-- `elu`
-- `exp`
-- `gelu`
-- `hard_sigmoid`
-- `linear`
-- `mish`
-- `relu`
-- `selu`
-- `sigmoid`
-- `softmax`
-- `softplus`
-- `softsign`
-- `swish`
-- `tanh`
+- `elu` (Exponential Linear Unit)
+    - `fn elu(tensor: Tensor) raises -> Tensor`
+      - Applies the Exponential Linear Unit (ELU) activation function to the given tensor. ELU is known for handling the vanishing gradient problem and introducing non-linearity.
 
-### Call Signature
+- `exp` (Exponential)
+    - `fn exp(tensor: Tensor) raises -> Tensor`
+      - Computes the element-wise exponential function, exponentiating each element in the input tensor.
 
-The call signature for each activation function is as follows:
+- `gelu` (Gaussian Error Linear Unit)
+    - `fn gelu(tensor: Tensor) raises -> Tensor`
+      - Applies the Gaussian Error Linear Unit (GELU) activation function, which is particularly effective in deep learning models.
 
-```python
-fn activation_function(tensor: Tensor, *additional_parameters) raises -> Tensor
-```
+- `hard_sigmoid` (Hard Sigmoid)
+    - `fn hard_sigmoid(tensor: Tensor) raises -> Tensor`
+      - Applies the hard sigmoid function, a faster approximation of the regular sigmoid function.
 
-### Activation Functions Description and Mathematical Basis
+- `linear` (Linear)
+    - `fn linear(tensor: Tensor) raises -> Tensor`
+      - Represents the linear activation function, where the output is directly proportional to the input.
 
-#### ELU (Exponential Linear Unit)
+- `mish` (Mish)
+    - `fn mish(tensor: Tensor) raises -> Tensor`
+      - Applies the Mish activation function, known for its smoothness and effectiveness in deep neural networks.
 
-```python
-fn elu(tensor: Tensor) raises -> Tensor
-```
+- `relu` (Rectified Linear Unit)
+    - `fn relu(tensor: Tensor) raises -> Tensor`
+      - Applies the Rectified Linear Unit (ReLU) activation function, introducing non-linearity by allowing positive values to pass through and setting negative values to zero.
 
-**Full Name:** Exponential Linear Unit
+- `selu` (Scaled Exponential Linear Unit)
+    - `fn selu(tensor: Tensor) raises -> Tensor`
+      - Applies the Scaled Exponential Linear Unit (SELU) activation function, designed to maintain a stable mean and variance across layers.
 
-**Mathematical Basis:** 
-\[ f(x) = \begin{cases} x & \text{if } x \geq 0 \\ \alpha \cdot (e^x - 1) & \text{otherwise} \end{cases} \]
-where \(\alpha\) is a small positive constant.
+- `sigmoid` (Sigmoid)
+    - `fn sigmoid(tensor: Tensor) raises -> Tensor`
+      - Applies the sigmoid activation function, compressing input values between 0 and 1.
 
----
+- `softmax` (Softmax)
+    - `fn softmax(tensor: Tensor, axis: Int = -1) raises -> Tensor`
+      - Applies the softmax activation function along the specified axis, transforming input values into probabilities that sum to 1.
 
-#### Exp (Exponential)
+- `softplus` (Softplus)
+    - `fn softplus(tensor: Tensor) raises -> Tensor`
+      - Applies the Softplus activation function, a smooth approximation of the ReLU function.
 
-```python
-fn exp(tensor: Tensor) raises -> Tensor
-```
+- `softsign` (Softsign)
+    - `fn softsign(tensor: Tensor) raises -> Tensor`
+      - Applies the Softsign activation function, which is a smooth version of the sign function.
 
-**Full Name:** Exponential Activation
+- `swish` (Swish)
+    - `fn swish(tensor: Tensor) raises -> Tensor`
+      - Applies the Swish activation function, a self-gated function that has shown improved performance in certain scenarios.
 
-**Mathematical Basis:**
-\[ f(x) = e^x \]
-
----
-
-#### GELU (Gaussian Error Linear Unit)
-
-```python
-fn gelu(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Gaussian Error Linear Unit
-
-**Mathematical Basis:** 
-\[ f(x) = 0.5 \cdot x \cdot \left(1 + \tanh\left(\sqrt{\frac{2}{\pi}} \cdot (x + 0.044715 \cdot x^3)\right)\right) \]
-
----
-
-#### Hard Sigmoid
-
-```python
-fn hard_sigmoid(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Hard Sigmoid
-
-**Mathematical Basis:** 
-\[ f(x) = \max(0, \min(1, 0.2 \cdot x + 0.5)) \]
-
----
-
-#### Linear
-
-```python
-fn linear(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Linear Activation
-
-**Mathematical Basis:** 
-\[ f(x) = x \]
-
----
-
-#### Mish
-
-```python
-fn mish(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Mish Activation
-
-**Mathematical Basis:** 
-\[ f(x) = x \cdot \tanh(\log(1 + e^x)) \]
-
----
-
-#### ReLU (Rectified Linear Unit)
-
-```python
-fn relu(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Rectified Linear Unit
-
-**Mathematical Basis:** 
-\[ f(x) = \max(0, x) \]
-
----
-
-#### SELU (Scaled Exponential Linear Unit)
-
-```python
-fn selu(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Scaled Exponential Linear Unit
-
-**Mathematical Basis:** 
-\[ f(x) = \lambda \cdot \begin{cases} x & \text{if } x > 0 \\ \alpha \cdot (e^x - 1) & \text{otherwise} \end{cases} \]
-where \(\lambda\) and \(\alpha\) are constants.
-
----
-
-#### Sigmoid
-
-```python
-fn sigmoid(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Sigmoid Activation
-
-**Mathematical Basis:** 
-\[ f(x) = \frac{1}{1 + e^{-x}} \]
-
----
-
-#### Softmax
-
-```python
-fn softmax(tensor: Tensor, axis: Int = -1) raises -> Tensor
-```
-
-**Full Name:** Softmax Activation
-
-**Mathematical Basis:** 
-\[ f(x)_i = \frac{e^{x_i}}{\sum_{j} e^{x_j}} \]
-for each element \(i\) along the specified axis.
-
----
-
-#### Softplus
-
-```python
-fn softplus(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Softplus Activation
-
-**Mathematical Basis:** 
-\[ f(x) = \log(1 + e^x) \]
-
----
-
-#### Softsign
-
-```python
-fn softsign(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Softsign Activation
-
-**Mathematical Basis:** 
-\[ f(x) = \frac{x}{1 + |x|} \]
-
----
-
-#### Swish
-
-```python
-fn swish(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Swish Activation
-
-**Mathematical Basis:** 
-\[ f(x) = x \cdot \frac{1}{1 + e^{-x}} \]
-
----
-
-#### Tanh
-
-```python
-fn tanh(tensor: Tensor) raises -> Tensor
-```
-
-**Full Name:** Hyperbolic Tangent
-
-**Mathematical Basis:** 
-\[ f(x) = \tanh(x) \]
-
+- `tanh` (Hyperbolic Tangent)
+    - `fn tanh(tensor: Tensor) raises -> Tensor`
+      - Applies the hyperbolic tangent (tanh) activation function, compressing input values between -1 and 1.
