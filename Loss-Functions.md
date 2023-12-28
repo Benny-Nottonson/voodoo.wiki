@@ -6,9 +6,9 @@ Loss functions play a critical role in training neural networks by quantifying t
 
 ### Provided Functions
 
-- `kld` (Kullback-Leibler Divergence)
-    - `fn kld(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Kullback-Leibler Divergence between the predicted and expected tensors.
+- `mse` (Mean Squared Error)
+    - `fn mse(predicted: Tensor, expected: Tensor) raises -> Tensor`
+      - Computes the Mean Squared Error between the predicted and expected tensors.
 
 - `mae` (Mean Absolute Error)
     - `fn mae(predicted: Tensor, expected: Tensor) raises -> Tensor`
@@ -17,10 +17,6 @@ Loss functions play a critical role in training neural networks by quantifying t
 - `mape` (Mean Absolute Percentage Error)
     - `fn mape(predicted: Tensor, expected: Tensor) raises -> Tensor`
       - Computes the Mean Absolute Percentage Error between the predicted and expected tensors.
-
-- `mse` (Mean Squared Error)
-    - `fn mse(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Mean Squared Error between the predicted and expected tensors.
 
 - `msle` (Mean Squared Logarithmic Error)
     - `fn msle(predicted: Tensor, expected: Tensor) raises -> Tensor`
@@ -37,23 +33,3 @@ Loss functions play a critical role in training neural networks by quantifying t
 - `cfce` (Categorical Focal Cross-Entropy)
     - `fn cfce(predicted: Tensor, expected: Tensor) raises -> Tensor`
       - Computes the Categorical Focal Cross-Entropy loss, which is a variant of categorical cross-entropy with a focus on hard-to-classify examples.
-
-- `cs` (Cosine Similarity)
-    - `fn cs(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Cosine Similarity between the predicted and expected tensors.
-
-- `huber` (Huber Loss)
-    - `fn huber(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Huber loss, which combines the advantages of Mean Absolute Error and Mean Squared Error.
-
-- `logcosh` (Log-Cosh Error)
-    - `fn logcosh(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Log-Cosh Error, a smooth approximation of the Huber loss.
-
-- `poisson` (Poisson Loss)
-    - `fn poisson(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Poisson loss, suitable for regression tasks where the target values are non-negative integers.
-
-- `scce` (Sparse Categorical Cross-Entropy)
-    - `fn scce(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Sparse Categorical Cross-Entropy loss, similar to categorical cross-entropy but designed for integer target values.
