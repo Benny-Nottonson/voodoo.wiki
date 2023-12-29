@@ -1,35 +1,62 @@
-# Loss Functions Documentation
+# Loss Functions
+Loss functions are crucial in machine learning as they quantify the difference between predicted and actual values, serving as a guide for the model to optimize its parameters. Here are various loss functions implemented in Mojo's machine learning library.
 
-Loss functions play a critical role in training neural networks by quantifying the difference between predicted and true values. The Voodoo library provides a variety of loss functions suitable for different tasks.
+## Provided Functions
 
-## Overview
+### Function `mse` (Mean Squared Error)
+- **Function Signature:**
+  ```mojo
+  fn mse(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Mean Squared Error (MSE) between the predicted and expected tensors. MSE is a common loss function for regression problems, measuring the average squared difference between corresponding elements.
 
-### Provided Functions
+### Function `mae` (Mean Absolute Error)
+- **Function Signature:**
+  ```mojo
+  fn mae(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Mean Absolute Error (MAE) between the predicted and expected tensors. MAE is another loss function for regression, measuring the average absolute difference between corresponding elements.
 
-- `mse` (Mean Squared Error)
-    - `fn mse(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Mean Squared Error between the predicted and expected tensors.
+### Function `mape` (Mean Absolute Percentage Error)
+- **Function Signature:**
+  ```mojo
+  fn mape(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Mean Absolute Percentage Error (MAPE) between the predicted and expected tensors. MAPE is a loss function suitable for regression tasks, measuring the average percentage difference between corresponding elements.
 
-- `mae` (Mean Absolute Error)
-    - `fn mae(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Mean Absolute Error between the predicted and expected tensors.
+### Function `msle` (Mean Squared Logarithmic Error)
+- **Function Signature:**
+  ```mojo
+  fn msle(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Mean Squared Logarithmic Error (MSLE) between the predicted and expected tensors. MSLE is often used when the scale of the target variable varies widely.
 
-- `mape` (Mean Absolute Percentage Error)
-    - `fn mape(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Mean Absolute Percentage Error between the predicted and expected tensors.
+### Function `bce` (Binary Cross-Entropy)
+- **Function Signature:**
+  ```mojo
+  fn bce(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Binary Cross-Entropy (BCE) between the predicted and expected tensors. BCE is a common loss function for binary classification problems, measuring the cross-entropy between the predicted probabilities and true labels.
 
-- `msle` (Mean Squared Logarithmic Error)
-    - `fn msle(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Mean Squared Logarithmic Error between the predicted and expected tensors.
+### Function `cce` (Categorical Cross-Entropy)
+- **Function Signature:**
+  ```mojo
+  fn cce(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Categorical Cross-Entropy (CCE) between the predicted and expected tensors. CCE is a widely used loss function for multi-class classification problems, measuring the cross-entropy between predicted class probabilities and true one-hot encoded labels.
 
-- `bce` (Binary Cross-Entropy)
-    - `fn bce(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Binary Cross-Entropy loss between the predicted and expected tensors.
+### Function `cfce` (Center-Focused Categorical Cross-Entropy)
+- **Function Signature:**
+  ```mojo
+  fn cfce(predicted: Tensor, expected: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the Center-Focused Categorical Cross-Entropy (CFCE) between the predicted and expected tensors. This may be a custom loss function designed to focus on center classes in multi-class classification problems.
 
-- `cce` (Categorical Cross-Entropy)
-    - `fn cce(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Calculates the Categorical Cross-Entropy loss between the predicted and expected tensors.
-
-- `cfce` (Categorical Focal Cross-Entropy)
-    - `fn cfce(predicted: Tensor, expected: Tensor) raises -> Tensor`
-      - Computes the Categorical Focal Cross-Entropy loss, which is a variant of categorical cross-entropy with a focus on hard-to-classify examples.
+These loss functions provide a diverse set of options for different types of machine learning tasks, helping to guide the training process towards optimal model parameters.
