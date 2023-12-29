@@ -1,59 +1,116 @@
-# Initializer Functions Documentation
+# Initializer Functions
+Initializer functions are essential in setting the initial values of weights and biases in neural networks. Proper initialization can significantly impact the training process and the overall performance of the model. Here are various initializer functions implemented in Mojo's machine learning library.
 
-Neural network initialization is a crucial step in training deep learning models. Proper weight and bias initialization can significantly impact the convergence and performance of the model. The following initializer functions are supported in the Voodoo library.
+## Provided Functions
 
-## Overview
+### Function `glorot_normal` (Glorot Normal Initialization)
+- **Function Signature:**
+  ```mojo
+  fn glorot_normal(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a Glorot normal distribution. Glorot normal initialization is suitable for sigmoid and hyperbolic tangent (tanh) activation functions.
 
-### Provided Functions
+### Function `glorot_uniform` (Glorot Uniform Initialization)
+- **Function Signature:**
+  ```mojo
+  fn glorot_uniform(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a Glorot uniform distribution. Glorot uniform initialization is suitable for ReLU and variants.
 
-- `glorot_normal` (Glorot Normal)
-    - `fn glorot_normal(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using Glorot normal (Xavier normal) initialization. It is commonly used for sigmoid and hyperbolic tangent (tanh) activation functions.
+### Function `he_normal` (He Normal Initialization)
+- **Function Signature:**
+  ```mojo
+  fn he_normal(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a He normal distribution. He normal initialization is commonly used with ReLU and its variants.
 
-- `glorot_uniform` (Glorot Uniform)
-    - `fn glorot_uniform(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using Glorot uniform (Xavier uniform) initialization. Similar to Glorot normal but with a different distribution.
+### Function `he_uniform` (He Uniform Initialization)
+- **Function Signature:**
+  ```mojo
+  fn he_uniform(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a He uniform distribution. He uniform initialization is another option suitable for ReLU and its variants.
 
-- `he_normal` (He Normal)
-    - `fn he_normal(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using He normal initialization, suitable for ReLU and its variants.
+### Function `identity`
+- **Function Signature:**
+  ```mojo
+  fn identity(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the input tensor as an identity matrix. This is commonly used for initializing recurrent neural network (RNN) weights.
 
-- `he_uniform` (He Uniform)
-    - `fn he_uniform(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using He uniform initialization, similar to He normal but with a different distribution.
+### Function `lecun_normal` (LeCun Normal Initialization)
+- **Function Signature:**
+  ```mojo
+  fn lecun_normal(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a LeCun normal distribution. LeCun normal initialization is suitable for sigmoid and hyperbolic tangent (tanh) activation functions.
 
-- `identity` (Identity)
-    - `fn identity(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor as an identity matrix, useful for recurrent neural networks (RNNs) and certain architectures.
+### Function `lecun_uniform` (LeCun Uniform Initialization)
+- **Function Signature:**
+  ```mojo
+  fn lecun_uniform(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a LeCun uniform distribution. LeCun uniform initialization is suitable for ReLU and variants.
 
-- `lecun_normal` (LeCun Normal)
-    - `fn lecun_normal(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using LeCun normal initialization, suitable for Leaky ReLU and variants.
+### Function `ones`
+- **Function Signature:**
+  ```mojo
+  fn ones(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes all elements of the input tensor with a value of one. This is useful for bias initialization.
 
-- `lecun_uniform` (LeCun Uniform)
-    - `fn lecun_uniform(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor using LeCun uniform initialization, similar to LeCun normal but with a different distribution.
+### Function `random_normal` (Random Normal Initialization)
+- **Function Signature:**
+  ```mojo
+  fn random_normal(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a normal distribution.
 
-- `ones` (Ones)
-    - `fn ones(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor with all elements set to one.
+### Function `random_uniform` (Random Uniform Initialization)
+- **Function Signature:**
+  ```mojo
+  fn random_uniform(tensor: Tensor, min: Float32, max: Float32) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a uniform distribution within the specified range.
 
-- `random_normal` (Random Normal)
-    - `fn random_normal(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor with random values from a normal distribution.
+### Function `truncated_normal` (Truncated Normal Initialization)
+- **Function Signature:**
+  ```mojo
+  fn truncated_normal(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the elements of the input tensor with random values sampled from a truncated normal distribution.
 
-- `random_uniform` (Random Uniform)
-    - `fn random_uniform(tensor: Tensor, min: Float32, max: Float32) raises -> Tensor`
-      - Initializes the tensor with random values from a uniform distribution within the specified range.
+### Function `zeros`
+- **Function Signature:**
+  ```mojo
+  fn zeros(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes all elements of the input tensor with a value of zero. This is often used for bias initialization.
 
-- `truncated_normal` (Truncated Normal)
-    - `fn truncated_normal(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor with random values from a truncated normal distribution.
+### Function `constant`
+- **Function Signature:**
+  ```mojo
+  fn constant(tensor: Tensor, value: Float32) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes all elements of the input tensor with a constant value.
 
-- `zeros` (Zeros)
-    - `fn zeros(tensor: Tensor) raises -> Tensor`
-      - Initializes the tensor with all elements set to zero.
-
-- `constant` (Constant)
-    - `fn constant(tensor: Tensor, value: Float32) raises -> Tensor`
-      - Initializes the tensor with all elements set to a constant value specified by the user.
+### Function `_custom_fill`
+- **Function Signature:**
+  ```mojo
+  fn _custom_fill(tensor: Tensor, values: DynamicVector[Float32]) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Initializes the input tensor using custom values provided in the form of a dynamic vector of float32. This allows for a user-defined initialization strategy.
