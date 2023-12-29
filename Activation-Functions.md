@@ -1,4 +1,3 @@
-# Activation Functions
 Activation functions play a crucial role in neural networks by introducing non-linearity, allowing the model to learn complex relationships and patterns. Here are various activation functions implemented in Mojo's machine learning library.
 
 ## Provided Functions
