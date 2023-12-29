@@ -1,63 +1,116 @@
-# Activation Functions Documentation
+# Activation Functions
+Activation functions play a crucial role in neural networks by introducing non-linearity, allowing the model to learn complex relationships and patterns. Here are various activation functions implemented in Mojo's machine learning library.
 
-Neural networks often use activation functions to introduce non-linearity into the model, allowing it to learn complex patterns and relationships within the data. Activation functions operate on the output of each neuron, determining whether it should be activated or not.
+## Provided Functions
 
-## Overview
+### Function `elu` (Exponential Linear Unit)
+- **Function Signature:**
+  ```mojo
+  fn elu(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the Exponential Linear Unit (ELU) activation function to the input tensor. ELU is a variant of the Rectified Linear Unit (ReLU) and is designed to capture both positive and negative values, preventing the "dying ReLU" problem.
 
-### Provided Functions
+### Function `exp` (Exponential Activation)
+- **Function Signature:**
+  ```mojo
+  fn exp(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Calculates the element-wise exponential of the input tensor. This function is commonly used to introduce non-linearity in certain parts of the neural network.
 
-- `elu` (Exponential Linear Unit)
-    - `fn elu(tensor: Tensor) raises -> Tensor`
-      - Applies the Exponential Linear Unit (ELU) activation function to the given tensor. ELU is known for handling the vanishing gradient problem and introducing non-linearity.
+### Function `gelu` (Gaussian Error Linear Unit)
+- **Function Signature:**
+  ```mojo
+  fn gelu(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the Gaussian Error Linear Unit (GELU) activation function to the input tensor. GELU is known for its smoothness and has been found to be effective in various deep learning applications.
 
-- `exp` (Exponential)
-    - `fn exp(tensor: Tensor) raises -> Tensor`
-      - Computes the element-wise exponential function, exponentiating each element in the input tensor.
+### Function `hard_sigmoid` (Hard Sigmoid)
+- **Function Signature:**
+  ```mojo
+  fn hard_sigmoid(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the element-wise hard sigmoid of the input tensor. The hard sigmoid is a piecewise-linear approximation of the sigmoid function and is often used for faster computations.
 
-- `gelu` (Gaussian Error Linear Unit)
-    - `fn gelu(tensor: Tensor) raises -> Tensor`
-      - Applies the Gaussian Error Linear Unit (GELU) activation function, which is particularly effective in deep learning models.
+### Function `linear`
+- **Function Signature:**
+  ```mojo
+  fn linear(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Represents a linear activation function, effectively outputting the input tensor as is. This function is useful when a layer does not require non-linearity.
 
-- `hard_sigmoid` (Hard Sigmoid)
-    - `fn hard_sigmoid(tensor: Tensor) raises -> Tensor`
-      - Applies the hard sigmoid function, a faster approximation of the regular sigmoid function.
+### Function `mish` (Mish)
+- **Function Signature:**
+  ```mojo
+  fn mish(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the Mish activation function to the input tensor. Mish is a novel activation function that has shown promising results in improving the training of deep neural networks.
 
-- `linear` (Linear)
-    - `fn linear(tensor: Tensor) raises -> Tensor`
-      - Represents the linear activation function, where the output is directly proportional to the input.
+### Function `relu` (Rectified Linear Unit)
+- **Function Signature:**
+  ```mojo
+  fn relu(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Implements the Rectified Linear Unit (ReLU) activation function. ReLU is widely used due to its simplicity and effectiveness in promoting sparsity and mitigating the vanishing gradient problem.
 
-- `mish` (Mish)
-    - `fn mish(tensor: Tensor) raises -> Tensor`
-      - Applies the Mish activation function, known for its smoothness and effectiveness in deep neural networks.
+### Function `selu` (Scaled Exponential Linear Unit)
+- **Function Signature:**
+  ```mojo
+  fn selu(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the Scaled Exponential Linear Unit (SELU) activation function to the input tensor. SELU is designed to maintain a constant mean and variance, promoting stable learning in deep networks.
 
-- `relu` (Rectified Linear Unit)
-    - `fn relu(tensor: Tensor) raises -> Tensor`
-      - Applies the Rectified Linear Unit (ReLU) activation function, introducing non-linearity by allowing positive values to pass through and setting negative values to zero.
+### Function `sigmoid`
+- **Function Signature:**
+  ```mojo
+  fn sigmoid(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the element-wise sigmoid of the input tensor. Sigmoid is commonly used in binary classification problems, mapping values to the range (0, 1).
 
-- `selu` (Scaled Exponential Linear Unit)
-    - `fn selu(tensor: Tensor) raises -> Tensor`
-      - Applies the Scaled Exponential Linear Unit (SELU) activation function, designed to maintain a stable mean and variance across layers.
+### Function `softmax`
+- **Function Signature:**
+  ```mojo
+  fn softmax(tensor: Tensor, axis: Int = -1) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the softmax activation function along the specified axis of the input tensor. Softmax is often used in multi-class classification problems to convert raw scores into probability distributions.
 
-- `sigmoid` (Sigmoid)
-    - `fn sigmoid(tensor: Tensor) raises -> Tensor`
-      - Applies the sigmoid activation function, compressing input values between 0 and 1.
+### Function `softplus`
+- **Function Signature:**
+  ```mojo
+  fn softplus(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the element-wise softplus of the input tensor. Softplus is a smooth approximation of the ReLU function, useful when differentiability is crucial.
 
-- `softmax` (Softmax)
-    - `fn softmax(tensor: Tensor, axis: Int = -1) raises -> Tensor`
-      - Applies the softmax activation function along the specified axis, transforming input values into probabilities that sum to 1.
+### Function `softsign`
+- **Function Signature:**
+  ```mojo
+  fn softsign(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the softsign activation function to the input tensor. Softsign is a smooth alternative to the hyperbolic tangent function.
 
-- `softplus` (Softplus)
-    - `fn softplus(tensor: Tensor) raises -> Tensor`
-      - Applies the Softplus activation function, a smooth approximation of the ReLU function.
+### Function `swish`
+- **Function Signature:**
+  ```mojo
+  fn swish(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Applies the Swish activation function to the input tensor. Swish is a self-gated activation function that has been found to perform well in deep learning models.
 
-- `softsign` (Softsign)
-    - `fn softsign(tensor: Tensor) raises -> Tensor`
-      - Applies the Softsign activation function, which is a smooth version of the sign function.
-
-- `swish` (Swish)
-    - `fn swish(tensor: Tensor) raises -> Tensor`
-      - Applies the Swish activation function, a self-gated function that has shown improved performance in certain scenarios.
-
-- `tanh` (Hyperbolic Tangent)
-    - `fn tanh(tensor: Tensor) raises -> Tensor`
-      - Applies the hyperbolic tangent (tanh) activation function, compressing input values between -1 and 1.
+### Function `tanh` (Hyperbolic Tangent)
+- **Function Signature:**
+  ```mojo
+  fn tanh(tensor: Tensor) raises -> Tensor
+  ```
+- **Brief Explanation:**
+  Computes the element-wise hyperbolic tangent of the input tensor. Tanh is often used to map values to the range (-1, 1) and is useful in scenarios where negative and positive relationships need to be captured.
