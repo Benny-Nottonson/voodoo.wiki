@@ -1,4 +1,3 @@
-# Loss Functions
 Loss functions are crucial in machine learning as they quantify the difference between predicted and actual values, serving as a guide for the model to optimize its parameters. Here are various loss functions implemented in Mojo's machine learning library.
 
 ## Provided Functions
