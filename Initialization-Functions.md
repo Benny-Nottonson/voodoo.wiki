@@ -1,4 +1,3 @@
-# Initializer Functions
 Initializer functions are essential in setting the initial values of weights and biases in neural networks. Proper initialization can significantly impact the training process and the overall performance of the model. Here are various initializer functions implemented in Mojo's machine learning library.
 
 ## Provided Functions
