@@ -1,115 +1,84 @@
-Activation functions play a crucial role in neural networks by introducing non-linearity, allowing the model to learn complex relationships and patterns. Here are various activation functions implemented in Mojo's machine learning library.
+This documentation provides an overview of the implemented activation functions in the code. Activation functions play a crucial role in neural networks by introducing non-linearity to the model. They are applied to the output of each neuron, allowing the network to learn complex patterns.
 
-## Provided Functions
+## Activation Function Structures
 
-### Function `elu` (Exponential Linear Unit)
-- **Function Signature:**
-  ```mojo
-  fn elu(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the Exponential Linear Unit (ELU) activation function to the input tensor. ELU is a variant of the Rectified Linear Unit (ReLU) and is designed to capture both positive and negative values, preventing the "dying ReLU" problem.
+### `GenericActivation`
 
-### Function `exp` (Exponential Activation)
-- **Function Signature:**
-  ```mojo
-  fn exp(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Calculates the element-wise exponential of the input tensor. This function is commonly used to introduce non-linearity in certain parts of the neural network.
+This structure represents a generic activation function and includes both forward (`fw`) and backward (`bw`) methods.
 
-### Function `gelu` (Gaussian Error Linear Unit)
-- **Function Signature:**
-  ```mojo
-  fn gelu(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the Gaussian Error Linear Unit (GELU) activation function to the input tensor. GELU is known for its smoothness and has been found to be effective in various deep learning applications.
+- `fw`: The forward method applies the activation function to the input tensor.
+- `bw`: The backward method calculates the gradients during backpropagation.
 
-### Function `hard_sigmoid` (Hard Sigmoid)
-- **Function Signature:**
-  ```mojo
-  fn hard_sigmoid(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Computes the element-wise hard sigmoid of the input tensor. The hard sigmoid is a piecewise-linear approximation of the sigmoid function and is often used for faster computations.
+### `Relu`
 
-### Function `linear`
-- **Function Signature:**
-  ```mojo
-  fn linear(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Represents a linear activation function, effectively outputting the input tensor as is. This function is useful when a layer does not require non-linearity.
+Rectified Linear Unit (ReLU) is a widely used activation function that returns zero for negative inputs and the input value for non-negative inputs.
 
-### Function `mish` (Mish)
-- **Function Signature:**
-  ```mojo
-  fn mish(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the Mish activation function to the input tensor. Mish is a novel activation function that has shown promising results in improving the training of deep neural networks.
+### `Sigmoid`
 
-### Function `relu` (Rectified Linear Unit)
-- **Function Signature:**
-  ```mojo
-  fn relu(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Implements the Rectified Linear Unit (ReLU) activation function. ReLU is widely used due to its simplicity and effectiveness in promoting sparsity and mitigating the vanishing gradient problem.
+The Sigmoid activation function squashes input values between 0 and 1, making it suitable for binary classification problems.
 
-### Function `selu` (Scaled Exponential Linear Unit)
-- **Function Signature:**
-  ```mojo
-  fn selu(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the Scaled Exponential Linear Unit (SELU) activation function to the input tensor. SELU is designed to maintain a constant mean and variance, promoting stable learning in deep networks.
+### `Softmax`
 
-### Function `sigmoid`
-- **Function Signature:**
-  ```mojo
-  fn sigmoid(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Computes the element-wise sigmoid of the input tensor. Sigmoid is commonly used in binary classification problems, mapping values to the range (0, 1).
+Softmax is often used in the output layer for multi-class classification problems. It converts input values into probability distributions.
 
-### Function `softmax`
-- **Function Signature:**
-  ```mojo
-  fn softmax(tensor: Tensor, axis: Int = -1) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the softmax activation function along the specified axis of the input tensor. Softmax is often used in multi-class classification problems to convert raw scores into probability distributions.
+### `Softplus`
 
-### Function `softplus`
-- **Function Signature:**
-  ```mojo
-  fn softplus(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Computes the element-wise softplus of the input tensor. Softplus is a smooth approximation of the ReLU function, useful when differentiability is crucial.
+Softplus is a smooth approximation of ReLU and is defined as the logarithm of the exponentiation of the input plus one.
 
-### Function `softsign`
-- **Function Signature:**
-  ```mojo
-  fn softsign(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the softsign activation function to the input tensor. Softsign is a smooth alternative to the hyperbolic tangent function.
+### `Softsign`
 
-### Function `swish`
-- **Function Signature:**
-  ```mojo
-  fn swish(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Applies the Swish activation function to the input tensor. Swish is a self-gated activation function that has been found to perform well in deep learning models.
+Softsign is a smooth activation function that maps input values to the range (-1, 1).
 
-### Function `tanh` (Hyperbolic Tangent)
-- **Function Signature:**
-  ```mojo
-  fn tanh(tensor: Tensor) raises -> Tensor
-  ```
-- **Brief Explanation:**
-  Computes the element-wise hyperbolic tangent of the input tensor. Tanh is often used to map values to the range (-1, 1) and is useful in scenarios where negative and positive relationships need to be captured.
+### `Tanh`
+
+The Hyperbolic Tangent (Tanh) activation function squashes input values between -1 and 1.
+
+### `Selu`
+
+Scaled Exponential Linear Unit (SELU) is a self-normalizing activation function designed to maintain a mean close to zero and a standard deviation close to one.
+
+### `Elu`
+
+Exponential Linear Unit (ELU) is an activation function that smoothly handles negative inputs, preventing the dying ReLU problem.
+
+### `Exp`
+
+The Exponential activation function simply returns the exponentiation of the input.
+
+### `LeakyRelu`
+
+Leaky ReLU is a variant of ReLU that allows a small, non-zero gradient for negative inputs to prevent neurons from becoming inactive.
+
+### `Relu6`
+
+ReLU6 is a modified ReLU that sets negative values to zero and clips positive values at 6.
+
+### `Silu` (Sigmoid-Weighted Linear Unit)
+
+Silu, also known as Swish, is an activation function that combines the sigmoid and linear operations.
+
+### `Gelu` (Gaussian Error Linear Unit)
+
+GELU is an activation function that aims to capture the Gaussian error linear unit.
+
+### `HardSigmoid`
+
+Hard Sigmoid is a piecewise-linear approximation of the sigmoid function, often used for efficiency.
+
+### `Linear`
+
+The Linear activation function simply returns the input without any non-linearity.
+
+### `Mish`
+
+Mish is a novel activation function that has demonstrated improved performance in some scenarios.
+
+### `LogSoftmax`
+
+LogSoftmax is the logarithm of the Softmax function and is often used in combination with negative log-likelihood loss for classification problems.
+
+## Activation Function Implementation
+
+Each activation function is implemented using a generic vectorized approach, allowing efficient computation on SIMD architectures. The forward and backward methods are defined for each activation function, ensuring proper integration into neural network training frameworks.
+
+Note: The provided code includes SIMD (Single Instruction, Multiple Data) operations for vectorized computation, enhancing the efficiency of activation function calculations on modern hardware architectures.
